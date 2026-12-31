@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create, search, filter, update, and manage your travel plans in one clean workspace.">
+  <title>Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to trips</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="topline">
+        <a class="brand" href="#main-content" aria-label="Travel Planner home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="19" r="3"></circle>
+              <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+              <circle cx="18" cy="5" r="3"></circle>
+            </svg>
+          </span>
+          <span class="brand-text">Travel Planner</span>
+        </a>
+
+        <div class="header-actions">
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch color theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+
+          <button class="command-button" id="print-button" type="button" aria-label="Print trip list">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+              <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+            </svg>
+            <span>Print</span>
+          </button>
+
+          <button class="primary-button hero-cta" id="new-trip-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>New trip</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Trip workspace</p>
+        <h1>Plan every journey.</h1>
+        <p>Create, organize, search, and filter all of your upcoming and past trips in one calm workspace.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace" id="main-content">
+    <aside class="sidebar-rail" aria-label="Search, filters, and quick trip jump">
+      <section class="rail-section" aria-labelledby="filter-heading">
+        <div class="rail-heading">
+          <p class="eyebrow" id="filter-heading">Search &amp; Filter</p>
+          <button class="text-button hidden" id="clear-filters-rail" type="button">Reset</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="search-input">Destination</label>
+          <div class="input-with-icon">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="control-input has-icon"
+              placeholder="Tokyo, Goa, Germany..."
+              autocomplete="off"
+              aria-describedby="search-shortcut-hint"
+            >
+            <kbd class="kbd-hint" id="search-shortcut-hint" aria-hidden="true">/</kbd>
+            <button class="input-clear hidden" id="search-clear" type="button" aria-label="Clear destination search">&times;</button>
+          </div>
+        </div>
+
+        <div class="filter-pair">
+          <div class="field-group">
+            <label class="field-label" for="month-filter">Month</label>
+            <select id="month-filter" class="control-select">
+              <option value="">All months</option>
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="year-filter">Year</label>
+            <select id="year-filter" class="control-select">
+              <option value="">All years</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="year-pills" id="year-pills" aria-label="Quick year filters"></div>
+      </section>
+
+      <section class="rail-section rail-trips" aria-labelledby="rail-trips-heading">
+        <div class="rail-heading">
+          <p class="eyebrow" id="rail-trips-heading">Quick Jump</p>
+          <span class="rail-count" id="rail-count">0</span>
+        </div>
+        <div class="trip-rail-list" id="trip-rail-list"></div>
+      </section>
+    </aside>
+
+    <section class="content" aria-live="polite">
+      <div class="content-head">
+        <div>
+          <p class="eyebrow" id="results-eyebrow">Overview</p>
+          <h2 id="results-heading">All trips</h2>
+        </div>
+
+        <div class="segmented-control" role="tablist" aria-label="Trip view mode">
+          <button class="segment active" data-view="cards" role="tab" aria-selected="true" type="button">Cards</button>
+          <button class="segment" data-view="timeline" role="tab" aria-selected="false" type="button">Timeline</button>
+        </div>
+      </div>
+
+      <dl class="stat-row" id="stat-row" aria-label="Trip summary">
+        <div class="stat">
+          <dt>Trips shown</dt>
+          <dd id="stat-count">&mdash;</dd>
+          <span class="stat-sub" id="stat-count-sub">Loading trips...</span>
+        </div>
+        <div class="stat">
+          <dt>Total budget</dt>
+          <dd id="stat-budget">&mdash;</dd>
+          <span class="stat-sub" id="stat-budget-sub">Estimated spend</span>
+        </div>
+        <div class="stat">
+          <dt>Next departure</dt>
+          <dd id="stat-next">&mdash;</dd>
+          <span class="stat-sub" id="stat-next-sub">Upcoming plan</span>
+        </div>
+      </dl>
+
+      <div class="active-filters hidden" id="active-filters" aria-label="Active filters"></div>
+
+      <div id="trips-region">
+        <!-- Populated dynamically with skeleton loaders, cards grid, timeline, or empty/error state -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Travel Planner &middot; Connected to Spring Boot REST API &amp; MySQL</p>
+    <p>Design adapted from <a href="https://github.com/charlielucas/travel-planning-dashboard" target="_blank" rel="noopener noreferrer">travel-planning-dashboard</a> (MIT License).</p>
+  </footer>
+
+  <!-- Create / Edit Trip Slide-Over Drawer -->
+  <div class="drawer-container" id="form-drawer" role="dialog" aria-modal="true" aria-labelledby="form-drawer-title" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel" tabindex="-1">
+      <header class="drawer-header">
+        <div>
+          <p class="eyebrow" id="form-drawer-eyebrow">New plan</p>
+          <h2 id="form-drawer-title">Create trip</h2>
+        </div>
+        <button class="drawer-close" type="button" data-close-drawer aria-label="Close trip form">&times;</button>
+      </header>
+
+      <form id="trip-form" class="drawer-body" novalidate>
+        <div class="form-alert hidden" id="form-alert" role="alert"></div>
+
+        <div class="form-field">
+          <div class="form-label-row">
+            <label for="trip-title">Trip title <span class="required">*</span></label>
+            <span class="char-counter" id="title-counter">0 / 120</span>
+          </div>
+          <input type="text" id="trip-title" name="title" maxlength="120" required placeholder="e.g., Autumn Kyoto Escape">
+          <p class="field-error" id="error-title" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <div class="form-label-row">
+            <label for="trip-destination">Destination <span class="required">*</span></label>
+            <span class="char-counter" id="destination-counter">0 / 120</span>
+          </div>
+          <input type="text" id="trip-destination" name="destination" maxlength="120" required placeholder="e.g., Kyoto, Japan">
+          <p class="field-error" id="error-destination" role="alert"></p>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="trip-start">Start date <span class="required">*</span></label>
+            <input type="date" id="trip-start" name="startDate" required>
+            <p class="field-error" id="error-startDate" role="alert"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="trip-end">End date <span class="required">*</span></label>
+            <input type="date" id="trip-end" name="endDate" required>
+            <p class="field-error" id="error-endDate" role="alert"></p>
+          </div>
+        </div>
+
+        <p class="duration-preview hidden" id="duration-preview" aria-live="polite"></p>
+
+        <div class="form-field">
+          <label for="trip-budget">Estimated budget <span class="optional">(optional, INR)</span></label>
+          <div class="currency-input">
+            <span class="currency-prefix" aria-hidden="true">₹</span>
+            <input type="number" id="trip-budget" name="budget" min="0" max="9999999999.99" step="0.01" placeholder="0.00" inputmode="decimal">
+          </div>
+          <p class="field-error" id="error-budget" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="trip-notes">Notes <span class="optional">(optional)</span></label>
+          <textarea id="trip-notes" name="notes" rows="4" placeholder="Flights, stays, places to see, packing reminders..."></textarea>
+          <p class="field-error" id="error-notes" role="alert"></p>
+        </div>
+
+        <footer class="drawer-footer">
+          <button class="btn-secondary" type="button" data-close-drawer>Cancel</button>
+          <button class="primary-button" id="save-trip-btn" type="submit">
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+            <span id="save-trip-label">Save trip</span>
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Trip Details Drawer -->
+  <div class="drawer-container" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-detail></div>
+    <div class="drawer-panel" tabindex="-1">
+      <header class="drawer-header detail-banner" id="detail-banner">
+        <div>
+          <p class="eyebrow" id="detail-duration-eyebrow">Trip details</p>
+          <h2 id="detail-title"></h2>
+          <p class="detail-destination" id="detail-destination"></p>
+        </div>
+        <button class="drawer-close" type="button" data-close-detail aria-label="Close trip details">&times;</button>
+      </header>
+
+      <div class="drawer-body">
+        <dl class="detail-grid">
+          <div class="detail-stat">
+            <dt>Departure</dt>
+            <dd id="detail-start"></dd>
+          </div>
+          <div class="detail-stat">
+            <dt>Return</dt>
+            <dd id="detail-end"></dd>
+          </div>
+          <div class="detail-stat">
+            <dt>Duration</dt>
+            <dd id="detail-duration"></dd>
+          </div>
+          <div class="detail-stat">
+            <dt>Estimated budget</dt>
+            <dd id="detail-budget"></dd>
+          </div>
+        </dl>
+
+        <section class="detail-notes-block">
+          <p class="eyebrow">Notes</p>
+          <p class="detail-notes" id="detail-notes"></p>
+        </section>
+
+        <section class="detail-meta">
+          <span id="detail-created"></span>
+          <span id="detail-updated"></span>
+        </section>
+      </div>
+
+      <footer class="drawer-footer detail-footer">
+        <button class="btn-danger-ghost" id="detail-delete-btn" type="button">Delete</button>
+        <div class="detail-footer-right">
+          <button class="btn-secondary" type="button" data-close-detail>Close</button>
+          <button class="primary-button" id="detail-edit-btn" type="button">Edit trip</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-container" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" aria-hidden="true">
+    <div class="drawer-backdrop" data-close-delete></div>
+    <div class="modal-panel" tabindex="-1">
+      <div class="modal-icon-warn" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"></path>
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+          <line x1="10" y1="11" x2="10" y2="17"></line>
+          <line x1="14" y1="11" x2="14" y2="17"></line>
+        </svg>
+      </div>
+      <h2 id="delete-modal-title">Delete trip?</h2>
+      <p class="modal-copy" id="delete-modal-copy"></p>
+      <div class="modal-actions">
+        <button class="btn-secondary" type="button" data-close-delete>Cancel</button>
+        <button class="btn-danger" id="confirm-delete-btn" type="button">
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+          <span id="confirm-delete-label">Delete trip</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
